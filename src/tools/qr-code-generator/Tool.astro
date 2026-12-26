@@ -1,0 +1,16 @@
+---
+import type { Locale } from '../../i18n/locales';
+import { uiText } from '../../i18n/catalog';
+import Workbench from '../../components/Workbench.astro';
+import en from '../../i18n/ui/en/qr-code-generator.json';
+interface Props {
+  locale: Locale;
+}
+const text = uiText(en, 'qr-code-generator', Astro.props.locale);
+---
+
+<Workbench labels={{ reset: text.reset, error: text.error, content: text.content, level: text.level }} />
+<script>
+  import { qr } from '../../lib/workbench/qr';
+  qr();
+</script>
